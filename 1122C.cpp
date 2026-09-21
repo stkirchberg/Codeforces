@@ -15,28 +15,44 @@ int main() {
         string s;
         cin >> s;
 
-        long long b = 0;
-        long long a = 0;
-
-        for (long long i = 0; i < n; i++) {
-            if (s[i] == '0') {
-                a++;
+        if (s[0] == '1') {
+            long long z = 0;
+            for (long long i = 0; i < n; i++) {
+                if (s[i] == '0') {
+                    z++;
+                }
             }
-        }
+            cout << z << "\n";
+        } else {
+            long long z = 0;
+            long long p = -1;
+            for (long long i = 0; i < n; i++) {
+                if (s[i] == '0') {
+                    z++;
+                } else if (p == -1) {
+                    p = i + 1;
+                }
+            }
 
-        long long m = a; 
-
-        for (long long i = 0; i < n; i++) {
-            if (s[i] == '0') {
-                a--;
+            if (p == -1) {
+                cout << 0 << "\n";
             } else {
-                b++;
+                long long c = 0;
+                long long m = n;
+                for (long long i = 1; i <= n; i++) {
+                    if (s[i - 1] == '1') {
+                        c++;
+                    }
+                    if (p <= i + 1) {
+                        long long r = 2 * c + z - i;
+                        if (m == -1 || r < m) {
+                            m = r;
+                        }
+                    }
+                }
+                cout << m << "\n";
             }
-
-            m = min(m, b + a);
         }
-
-        cout << m << "\n";
     }
 
     return 0;
