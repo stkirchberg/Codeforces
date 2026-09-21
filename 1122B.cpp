@@ -2,7 +2,6 @@
 using namespace std;
 
 int main() {
-
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
@@ -12,23 +11,9 @@ int main() {
     while (t--) {
         long long a, b, c;
         cin >> a >> b >> c;
-
-        if (a > b) {
-            swap(a, b);
-        }
-
-        if (b - a <= c) {
-            c -= (b - a);
-            a = b;
-
-            a += (c+1) / 2;
-            b += c / 2;
-        } else {
-            a += c;
-        }
-
-        cout << abs(a - b) << "\n";
-
+        
+        long long m = max(b - a, a + c - b);
+        cout << m << "\n";
     }
 
     return 0;
