@@ -3,7 +3,6 @@ using namespace std;
 #define ll long long
 
 int main() {
-
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
@@ -11,13 +10,15 @@ int main() {
     if (!(cin >> n >> q)) return 0;
 
     vector<ll> a(n + 1);
+    map<ll, int> cnt;
     int pc = 0;
 
-    for (int i = 1; i<= n; i++) {
+    for (int i = 1; i <= n; i++) {
         cin >> a[i];
         if (a[i] > 0) {
             pc++;
         }
+        cnt[a[i]]++;
     }
 
     ll ts = 0;
@@ -29,18 +30,24 @@ int main() {
 
         ts++;
 
+        if (cnt.count(ts)) {
+            pc -= cnt[ts];
+        }
+
         if (x != 0) {
-            ll ov = max(0LL, a[x] - (ts - 1));
-            if (ov > 0) pc--;
+            ll ov = max(0LL, a[x] - ts); 
+            ll nv = max(ov, v);
 
-            a[x] = v + ts;
+            if (ov == 0 && nv > 0) {
+                pc++;
+            }
 
-            ll nv = max(0LL, a[x] - ts);
-            if (nv > 0) pc++;
+            cnt[a[x]]--;
+            a[x] = nv + ts;
+            cnt[a[x]]++;
         }
 
         cout << pc << "\n";
-
     }
 
     for (int i = 1; i <= n; i++) {
