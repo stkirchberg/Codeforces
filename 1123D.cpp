@@ -21,32 +21,30 @@ int main() {
 
         sort(a.begin(), a.end());
 
-        int f = 1;
-        int l = 0;
+        bool s[2] = {false, true};
 
-        for (int i = 1; i <= n / 2; i++) {
-            int p = i % 2;
-            int q = (n - i + 1) % 2;
+        for (int i = 1; i <= n; i++) {
+            bool w[2] = {false, false};
+            int p = a[i - 1].second;
 
-            int u = a[l].second;
-            int v = a[l + 1].second;
+            for (int l = 0; l < 2; l++) {
+                if (!s[l]) continue;
 
-            if ((u == p && v == q) || (u == q && v == p)) {
-                l += 2;
-            } else {
-                f = 0;
-                break;
+                int r = (l + n - i) % 2;
+
+                if (p == l) {
+                    w[(l + 1) % 2] = true;
+                }
+
+                if (p == r) {
+                    w[l] = true;
+                }
             }
+            s[0] = w[0];
+            s[1] = w[1];
         }
 
-        if (f && (n % 2 != 0)) {
-            int c = ((n + 1) / 2) % 2;
-            if (a[l]. second != c) {
-                f = 0;
-            }
-        }
-
-        if (f) cout << "YES\n";
+        if (s[0] || s[1]) cout << "YES\n";
         else cout << "NO\n";
     }
 
