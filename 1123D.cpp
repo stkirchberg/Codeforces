@@ -26,7 +26,7 @@ int main() {
 
         for (int i = 1; i <= n / 2; i++) {
             int p = i % 2;
-            int q = (n - 1 + 1) % 2;
+            int q = (n - i + 1) % 2;
 
             int u = a[l].second;
             int v = a[l + 1].second;
