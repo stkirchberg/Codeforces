@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+/* #include <bits/stdc++.h>
 using namespace std;
 #define ll long long
 
@@ -14,3 +14,4 @@ Z f(Z a, Z b) {
     r.c = a.c + b.c; r.l = b.l;
     r.s[0] = a.s[0]
 }
+*/
