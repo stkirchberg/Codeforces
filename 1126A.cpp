@@ -13,17 +13,17 @@ int main() {
                 if (b == 0) cout << 0 << "\n";
                 else if (b == 1) cout << 1 << "\n";
                 else cout << -1 << "\n";
-            } else if (a >= b) {
-                if ((a - b) % 2 == 0) {
-                    cout << a << "\n";
-                } else {
-                    cout << a + 1 << "\n";
-                }
             } else {
-                if ((b - a) % 2 != 0) {
-                    cout << b << "\n";
+                if (b > a + 1) {
+                    cout << -1 << "\n";
+                } else if (b == a + 1) {
+                    cout << a + 1 << "\n";
                 } else {
-                    cout << b + 1 << "\n";
+                    if ((a - b) % 2 == 0) {
+                        cout << a << "\n";
+                    } else {
+                        cout << a + 1 << "\n";
+                    }
                 }
             }
         }
