@@ -8,6 +8,7 @@ struct P {
 string s;
 int n;
 
+
 bool chk(int c) {
     P a[4];
     int na = 1;
