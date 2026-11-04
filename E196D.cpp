@@ -35,7 +35,7 @@ int main() {
         int n;
         cin >> n;
         for (int i = 1; i <= n; i++) g[i].clear();
-        for (int i = 1; i <= n; i++) {
+        for (int i = 1; i < n; i++) {
             int a, b;
             cin >> a >> b;
             g[a].push_back(b);
