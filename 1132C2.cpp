@@ -2,39 +2,47 @@
 using namespace std;
 #define ll long long
 
-int d[420],p[420],x[420],v[420],q[420];
+int d[1005],p[1005],x[1005],v[1005],q[1005];
 
 int main(){
-    
   int t;cin>>t;
-
   while(t--){
     ll a,b;cin>>a>>b;
     if(a==b){cout<<"0\n";continue;}
+    if(__gcd(a,b)==1){cout<<"1\n"<<b-a<<"\n";continue;}
+    ll c=a+1;
+    int o=0;
+    while(c<b&&o<20000){
+      if(__gcd(c,a)==1&&__gcd(c,b)==1)break;
+      c++;o++;
+    }
+    if(c<b&&__gcd(c,a)==1&&__gcd(c,b)==1){
+      cout<<"2\n"<<c-a<<" "<<b-c<<"\n";
+      continue;
+    }
     memset(v,0,sizeof v);
-    int h=0,t=0;
-    q[t++]=0;v[0]=1;d[0]=0;p[0]=-1;
+    int h=0,r=0;
+    q[r++]=0;v[0]=1;d[0]=0;p[0]=-1;
     int f=-1;
-    while(h<t){
-      int o=q[h++];
-      ll c=a+o;
-      if(__gcd(c,b)==1){f=o;break;}
-      if(d[o]>13)continue;
-      for(int i=1;i<=25;i++){
-        if(o+i>=400)break;
-        if(__gcd(c,(ll)i)!=1)continue;
-        if(v[o+i])continue;
-        if(a+o+i>b)continue;
-        v[o+i]=1;d[o+i]=d[o]+1;p[o+i]=o;x[o+i]=i;q[t++]=o+i;
+    while(h<r){
+      int u=q[h++];
+      ll now=a+u;
+      if(__gcd(now,b)==1){f=u;break;}
+      if(d[u]>14)continue;
+      for(int i=1;i<=40;i++){
+        if(u+i>1000)break;
+        if(__gcd(now,(ll)i)!=1)continue;
+        if(v[u+i])continue;
+        if(a+u+i>b)continue;
+        v[u+i]=1;d[u+i]=d[u]+1;p[u+i]=u;x[u+i]=i;q[r++]=u+i;
       }
     }
-
     vector<int> s;
-    ll c=a+f;
-    if(c<b)s.push_back(b-c);
+    ll now=a+f;
+    if(now<b)s.push_back(b-now);
     while(f>0){s.push_back(x[f]);f=p[f];}
     reverse(s.begin(),s.end());
     cout<<s.size()<<"\n";
-    for(int i=0;i<s.size();i++)cout<<s[i]<<" \n"[i+1==s.size()];
+    for(int i=0;i<(int)s.size();i++)cout<<s[i]<<" \n"[i+1==(int)s.size()];
   }
 }
